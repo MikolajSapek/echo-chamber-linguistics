@@ -69,11 +69,6 @@ A deliberately hard framing: the label is the **channel's** ideology, not the co
 |---|---|
 | ![DistilBERT loss](figures/distilbert_loss.png) | ![DistilBERT CM](figures/cm_distilbert.png) |
 
-### Baseline confusion matrices
-| Naïve Bayes | LinearSVC + TF-IDF | Word2Vec + LR |
-|---|---|---|
-| ![NB](figures/cm_naive_bayes.png) | ![SVC](figures/cm_lr_tfidf.png) | ![W2V](figures/cm_word2vec.png) |
-
 ### LDA topic modelling (qualitative bonus)
 ![LDA topics](figures/nlp_final_notebook_29_1.png)
 
@@ -85,13 +80,6 @@ A deliberately hard framing: the label is the **channel's** ideology, not the co
 - **LLM baseline:** GPT-4o-mini zero- and few-shot prompting.
 - **Analysis:** cross-channel hold-one-out ablation, LDA topic modelling, confusion matrices, top-feature inspection.
 - **Stack:** Python, scikit-learn, Gensim, Hugging Face Transformers, PyTorch, Matplotlib; Google Colab.
-
-## Oral defence — likely questions
-
-- **Why channel labels instead of commenter ideology?** Per-commenter labelling is infeasible at this scale, and the channel signal is strong enough to make the binary problem learnable. The ceiling is acknowledged in Limitations.
-- **Why is DistilBERT only ~0.01 F1 above TF-IDF?** The task is lexical, not compositional — n-gram features already capture the small high-signal vocabulary, so contextual embeddings add little.
-- **Why does cross-channel performance drop 12.6 points?** The model partially learns channel writing style; the residual style signal is irreducible without explicit normalisation.
-- **Why is GPT-4o-mini so weak?** It won't commit to a label or hallucinates centrist responses; the task needs alignment with *channel positioning*, which a generalist LLM has no incentive to do unsupervised.
 
 ## Limitations
 
