@@ -99,4 +99,4 @@ Coding assistance via Claude/ChatGPT (boilerplate scaffolding, debugging, docume
 
 ## License
 
-Code released under the MIT License.
+Code released under the Apache License 2.0 (see LICENSE and NOTICE).
